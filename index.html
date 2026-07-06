@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — A Study Companion</title>
+<meta name="description" content="A Pomodoro timer, task tracker, and daily journal styled like an old academic ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="book">
+
+  <!-- Spine / tab navigation -->
+  <nav class="spine" aria-label="Ledger sections">
+    <div class="spine-brand">
+      <span class="spine-mark">§</span>
+      <span class="spine-title">Ledger</span>
+    </div>
+    <button class="tab active" data-tab="timer">
+      <span class="tab-num">I</span> Timer
+    </button>
+    <button class="tab" data-tab="tasks">
+      <span class="tab-num">II</span> Tasks
+    </button>
+    <button class="tab" data-tab="journal">
+      <span class="tab-num">III</span> Journal
+    </button>
+    <button class="tab" data-tab="stats">
+      <span class="tab-num">IV</span> Record
+    </button>
+    <div class="spine-footer">Est. <span id="year"></span></div>
+  </nav>
+
+  <!-- Page content -->
+  <main class="page">
+
+    <!-- TIMER PAGE -->
+    <section class="leaf active" id="timer" aria-label="Study timer">
+      <header class="leaf-head">
+        <p class="eyebrow">Entry the First</p>
+        <h1>The Working Hour</h1>
+        <p class="lede">Set your watch. Work while it runs, rest when it chimes.</p>
+      </header>
+
+      <div class="watch-wrap">
+        <svg class="watch" viewBox="0 0 300 300" role="img" aria-label="Study timer dial">
+          <circle class="watch-face" cx="150" cy="150" r="130"></circle>
+          <g class="watch-ticks" id="ticks"></g>
+          <circle class="watch-progress-track" cx="150" cy="150" r="112"></circle>
+          <circle class="watch-progress" id="progressRing" cx="150" cy="150" r="112"></circle>
+        </svg>
+        <div class="watch-center">
+          <div class="watch-time" id="timeDisplay">25:00</div>
+          <div class="watch-mode" id="modeDisplay">Focus session</div>
+        </div>
+      </div>
+
+      <div class="watch-controls">
+        <button class="btn btn-ghost" id="modeBtnFocus">Focus · 25</button>
+        <button class="btn btn-ghost" id="modeBtnShort">Short rest · 5</button>
+        <button class="btn btn-ghost" id="modeBtnLong">Long rest · 15</button>
+      </div>
+
+      <div class="watch-actions">
+        <button class="btn btn-primary" id="startPauseBtn">Begin</button>
+        <button class="btn btn-outline" id="resetBtn">Reset</button>
+      </div>
+
+      <p class="session-count">Sessions completed today: <strong id="sessionCount">0</strong></p>
+    </section>
+
+    <!-- TASKS PAGE -->
+    <section class="leaf" id="tasks" aria-label="Task list">
+      <header class="leaf-head">
+        <p class="eyebrow">Entry the Second</p>
+        <h1>Today's Ledger</h1>
+        <p class="lede">Every task earned is a task recorded. Cross them off as you go.</p>
+      </header>
+
+      <form class="task-form" id="taskForm">
+        <input type="text" id="taskInput" placeholder="Add an item to today's ledger…" autocomplete="off" required>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+
+      <ul class="task-list" id="taskList"></ul>
+
+      <p class="empty-note" id="taskEmptyNote">No entries yet. Add your first task above.</p>
+    </section>
+
+    <!-- JOURNAL PAGE -->
+    <section class="leaf" id="journal" aria-label="Daily journal">
+      <header class="leaf-head">
+        <p class="eyebrow">Entry the Third</p>
+        <h1>Marginalia</h1>
+        <p class="lede">A short note on how the day's study went. Saved automatically.</p>
+      </header>
+
+      <div class="journal-date" id="journalDate"></div>
+      <textarea id="journalText" class="journal-area" placeholder="What did you learn today? What pulled your focus? What will tomorrow's first task be?"></textarea>
+      <div class="journal-status" id="journalStatus">Saved</div>
+    </section>
+
+    <!-- STATS PAGE -->
+    <section class="leaf" id="stats" aria-label="Study record">
+      <header class="leaf-head">
+        <p class="eyebrow">Entry the Fourth</p>
+        <h1>The Record</h1>
+        <p class="lede">A stamp for every day you showed up.</p>
+      </header>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num" id="statStreak">0</div>
+          <div class="stat-label">Day streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTotalSessions">0</div>
+          <div class="stat-label">Sessions all-time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTasksDone">0</div>
+          <div class="stat-label">Tasks completed</div>
+        </div>
+      </div>
+
+      <h2 class="stamp-title">Last 35 days</h2>
+      <div class="stamp-grid" id="stampGrid" aria-label="Study activity calendar"></div>
+
+      <button class="btn btn-outline btn-danger" id="resetAllBtn">Reset all data</button>
+    </section>
+
+  </main>
+</div>
+
+<audio id="chimeSound" preload="auto">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+</audio>
+
+<script src="app.js"></script>
+</body>
+</html>
