@@ -2,8 +2,6 @@
 
 A Pomodoro timer, daily task tracker, and journal, styled like an old academic ledger book. No backend, no sign-up, no API keys — just open it and start working. All data is saved locally in your browser.
 
-**[Live Demo](#)** — replace this with your GitHub Pages link after deploying (steps below)
-
 ![Ledger preview](https://via.placeholder.com/900x500/12161F/E8B86D?text=Ledger+%E2%80%94+A+Study+Companion)
 
 ## Features
